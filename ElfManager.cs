@@ -1,17 +1,24 @@
+using System;
 using UnityEditor.Toolbars;
 using UnityEngine;
 
 //MAIN TODO'S:
-//TODO: TEST FOR WHEN THE PLAYER RUNS AWAY AND ALL ELVES LOSE SIGHT OF PLAYER
-//TODO: IMPLEMENT PATROL SYSTEM
-//TODO: MAKE ELVES AWARE OF TREES AND MOVE AROUND THEM
+//TODO: MAKE ELVES AWARE OF TREES AND OTHER ELVES AND MOVE AROUND THEM
+
+//SIDE IDEAS:
+//Elves move towards players last known location after losing sight (player can't just hide behind a tree and be fine)
+//Elves occasionally turn their head to one side or the other (was thinking we could use a random number generator and if the number is between 1-5 head turns left, 6-10 is right, 11-20 is nothing for example)
 public enum AlertStage
 {
     Searching,
     Alerted
 }
+
 public class ElfManager : MonoBehaviour
 {
+    public Transform[] waypoints;
+    private int currentWaypointIndex = 0;
+    private Rigidbody rb;
 
     public float fov = 15f; //FOV distance
     [Range(0, 360)] public float fovAngle; //FOV range
@@ -24,18 +31,47 @@ public class ElfManager : MonoBehaviour
     
 
     [SerializeField] private GameObject player;
+    public Vector3 PlayerPos;
 
     public AlertStage alertStage;
 
     public void Awake()
     {
         alertStage = AlertStage.Searching; //All Elves begin the game searching for player
+        rb = GetComponent<Rigidbody>();
+    }
+
+    public void FixedUpdate()
+    {
+        //PATROLLING SYSTEM
+        if (waypoints.Length == 0) return;
+
+        if (alertStage == AlertStage.Searching && !playerFound)
+        {
+
+            Transform targetWaypoint = waypoints[currentWaypointIndex];
+            Vector3 direction = (targetWaypoint.position - transform.position).normalized;
+            Quaternion lookrotation = Quaternion.LookRotation(direction);
+            transform.rotation = Quaternion.Euler(0f, lookrotation.eulerAngles.y, 0f);
+
+            rb.MovePosition(transform.position + moveSpeed * Time.fixedDeltaTime * direction);
+
+            Debug.Log("Distance to waypoint " + Vector3.Distance(transform.position, targetWaypoint.position));
+            if (Vector3.Distance(transform.position, targetWaypoint.position) < 1.4)
+            {
+                Debug.Log("First waypoint");
+                currentWaypointIndex = (currentWaypointIndex + 1) % waypoints.Length;
+                Debug.Log("currentWaypointIndex" + currentWaypointIndex);
+            }
+        }
     }
 
     public void Update()
     {
-        if (alertStage == AlertStage.Alerted || playerFound == true)
+        if (playerFound == true || alertStage == AlertStage.Alerted)
         {
+            playerFound = true;
+            PlayerPos = player.transform.position;
             //Turns towards Player when spotted
             Vector3 direction = player.transform.position - transform.position;
             direction.y = 0f;
@@ -55,6 +91,8 @@ public class ElfManager : MonoBehaviour
                 }
             }
             if (Vector3.Distance(transform.position, player.transform.position) > 10 && elfGangNum < 5)
+                transform.position = Vector3.MoveTowards(transform.position, player.transform.position, moveSpeed * Time.deltaTime);
+            else if (Vector3.Distance(transform.position, player.transform.position) <= 5)
                 transform.position = Vector3.MoveTowards(transform.position, player.transform.position, moveSpeed * Time.deltaTime);
             else if (elfGangNum >= 5)
             {
@@ -94,7 +132,6 @@ public class ElfManager : MonoBehaviour
                 if (hasLineOfSight)
                 {
                     alertStage = AlertStage.Alerted;
-                    playerFound = true;
                 }
                 break;
             case AlertStage.Alerted:
