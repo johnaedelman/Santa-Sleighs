@@ -61,6 +61,19 @@ public class SnowStorm : MonoBehaviour
     {
         if (ambientWind == null) ambientWind = GetComponent<AmbientWind>();
         if (ambientWind == null) ambientWind = FindAnyObjectByType<AmbientWind>();
+
+        // Fall back to finding the particle systems by name if the slots weren't filled in
+        if (fallingSnow == null) fallingSnow = FindParticles("FallingSnow");
+        if (snowHaze == null) snowHaze = FindParticles("BlowingSnowHaze");
+        if (fallingSnow == null || snowHaze == null)
+            Debug.LogWarning("SnowStorm: assign Falling Snow and Snow Haze in the Inspector " +
+                             "(gusts and indoor snow blocking need them).", this);
+    }
+
+    static ParticleSystem FindParticles(string objectName)
+    {
+        GameObject go = GameObject.Find(objectName);
+        return go != null ? go.GetComponent<ParticleSystem>() : null;
     }
 
     void OnEnable()  { if (ambientWind != null) ambientWind.OnHowl += HandleHowl; }

@@ -3043,7 +3043,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -3237,7 +3237,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -6098,7 +6098,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -10560,8 +10560,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a4405b002a7abc44982fc5c4932e6036, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SnowStorm
-  fallingSnow: {fileID: 0}
-  snowHaze: {fileID: 0}
+  fallingSnow: {fileID: 529485824680707100}
+  snowHaze: {fileID: 6263036947313648074}
   windZone: {fileID: 0}
   ambientWind: {fileID: 0}
   delayAfterHowl: 1
