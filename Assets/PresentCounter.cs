@@ -20,8 +20,5 @@ public class ItemCounter: MonoBehaviour
         //Display as x/5 presents
         PresentInstance = this;
         countText.text = count + " / " + totalPresents;
-    }
-
-
-    
+    } 
 }
