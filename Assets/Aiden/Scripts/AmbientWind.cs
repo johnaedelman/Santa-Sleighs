@@ -42,6 +42,9 @@ public class AmbientWind : MonoBehaviour
 
     public bool IsIndoors => indoorZones > 0;
 
+    // Fired when a howl starts: (howl length in seconds, stereo pan -1..1). SnowStorm listens to this.
+    public event System.Action<float, float> OnHowl;
+
     void Awake()
     {
         // Separate child objects so each sound gets its own low-pass filter
@@ -116,6 +119,18 @@ public class AmbientWind : MonoBehaviour
         howlSource.clip = howls[i];
         howlSource.volume = howlBaseVolume * roomVolume;
         howlSource.Play();
+
+        OnHowl?.Invoke(howls[i].length / howlSource.pitch, howlSource.panStereo);
+    }
+
+    // Right-click the component header in Play mode -> "Play Howl Now" to test without waiting
+    [ContextMenu("Play Howl Now")]
+    void PlayHowlNow()
+    {
+        if (!Application.isPlaying || howls == null || howls.Length == 0) return;
+        howlSource.Stop();
+        PlayHowl(Mathf.Lerp(indoorVolume, 1f, outdoorAmount));
+        ScheduleNextHowl();
     }
 
     void ScheduleNextHowl() =>
