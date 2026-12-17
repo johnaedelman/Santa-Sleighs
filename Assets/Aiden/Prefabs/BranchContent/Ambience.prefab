@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2416848570464958387
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 835365961803272178}
+  - component: {fileID: 7003799750465771961}
+  - component: {fileID: 6475846806602974090}
+  m_Layer: 0
+  m_Name: Ambience
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &835365961803272178
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2416848570464958387}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 447.43704, y: 3.30768, z: 368.73462}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7003799750465771961
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2416848570464958387}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afcb4857168c5464baa75530d0a351b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AmbientWind
+  bedLoop: {fileID: 8300000, guid: 83b5b48bf83e4489bc4b558b0bebe130, type: 3}
+  bedVolume: 0.35
+  bedVariation: 0.15
+  bedVariationSpeed: 20
+  howls:
+  - {fileID: 8300000, guid: cd605fc82eab47e8801abc17fb69bda8, type: 3}
+  - {fileID: 8300000, guid: a652bd111ec546aab22a492d2e415808, type: 3}
+  - {fileID: 8300000, guid: a0a07947641a4302ad6e68005c61aa3b, type: 3}
+  - {fileID: 8300000, guid: 70ccc74db32c4a20a7be58d75886092c, type: 3}
+  - {fileID: 8300000, guid: ef33af6febb5497ea3249faee08ef8a8, type: 3}
+  howlVolumeMin: 0.4
+  howlVolumeMax: 0.7
+  minTimeBetweenHowls: 25
+  maxTimeBetweenHowls: 70
+  howlPanRange: 0.6
+  indoorVolume: 0.3
+  indoorCutoff: 700
+  indoorFadeTime: 1.2
+--- !u!114 &6475846806602974090
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2416848570464958387}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4405b002a7abc44982fc5c4932e6036, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SnowStorm
+  fallingSnow: {fileID: 0}
+  snowHaze: {fileID: 0}
+  windZone: {fileID: 0}
+  ambientWind: {fileID: 0}
+  delayAfterHowl: 1
+  riseTime: 2
+  fallTime: 4
+  minGustStrength: 0.7
+  maxGustStrength: 1
+  snowAmountBoost: 2.5
+  hazeAmountBoost: 3
+  windSpeedBoost: 2.5
+  turbulenceBoost: 2
+  fogDensityBoost: 1.8
+  windZoneBoost: 3
+  hazeSizeBoost: 1.3
+  shortenLifetimeWithSpeed: 1
+  stopSnowIndoors: 1
+  indoorFadeTime: 1
