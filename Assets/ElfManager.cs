@@ -1,12 +1,10 @@
 using System;
+using System.Collections;
+using UnityEditor.Toolbars;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
-//MAIN TODO'S:
-//TODO: MAKE ELVES AWARE OF TREES AND OTHER ELVES AND MOVE AROUND THEM
 
-//SIDE IDEAS:
-//Elves move towards players last known location after losing sight (player can't just hide behind a tree and be fine)
-//Elves occasionally turn their head to one side or the other (was thinking we could use a random number generator and if the number is between 1-5 head turns left, 6-10 is right, 11-20 is nothing for example)
 public enum AlertStage
 {
     Searching,
@@ -15,6 +13,8 @@ public enum AlertStage
 
 public class ElfManager : MonoBehaviour
 {
+
+    public DamageOverlay damageOverlay;
     public Transform[] waypoints;
     private int currentWaypointIndex = 0;
     private Rigidbody rb;
@@ -27,17 +27,16 @@ public class ElfManager : MonoBehaviour
     public float jumpEmFov = 30; //The radius within which the elf searches for other elves before attacking
 
     public static bool playerFound;
-    
+
+    public float KBDistance = 5f;
+
+    public bool canMove = true;
+
 
     public GameObject player;
     public Vector3 PlayerPos;
 
     public AlertStage alertStage;
-
-    [SerializeField] private LayerMask obstacleMask;
-    [SerializeField] private float obstacleCheckDistance = 2f;
-    [SerializeField] private float obstacleRadius = 0.5f;
-    [SerializeField] private float avoidanceStrength = 1.5f;
 
     public void Awake()
     {
@@ -96,13 +95,16 @@ public class ElfManager : MonoBehaviour
                     elfGangNum++;
                 }
             }
-            if (Vector3.Distance(transform.position, player.transform.position) > 10 && elfGangNum < 5)
-                transform.position = Vector3.MoveTowards(transform.position, player.transform.position, moveSpeed * Time.deltaTime);
-            else if (Vector3.Distance(transform.position, player.transform.position) <= 5)
-                transform.position = Vector3.MoveTowards(transform.position, player.transform.position, moveSpeed * Time.deltaTime);
-            else if (elfGangNum >= 5)
+            if (canMove)
             {
-                transform.position = Vector3.MoveTowards(transform.position, player.transform.position, moveSpeed * Time.deltaTime);
+                if (Vector3.Distance(transform.position, player.transform.position) > 10 && elfGangNum < 5)
+                    transform.position = Vector3.MoveTowards(transform.position, player.transform.position, moveSpeed * Time.deltaTime);
+                else if (Vector3.Distance(transform.position, player.transform.position) <= 5)
+                    transform.position = Vector3.MoveTowards(transform.position, player.transform.position, moveSpeed * Time.deltaTime);
+                else if (elfGangNum >= 5)
+                {
+                    transform.position = Vector3.MoveTowards(transform.position, player.transform.position, moveSpeed * Time.deltaTime);
+                }
             }
         }
         bool playerInFov = false;
@@ -129,6 +131,32 @@ public class ElfManager : MonoBehaviour
                 _UpdateAlertState(hasLineOfSight);
             }
         }
+    }
+
+    private void OnCollisionEnter(UnityEngine.Collision collision)
+    {
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            CharacterController controller = player.GetComponent<CharacterController>();
+
+            Vector3 direction = (collision.transform.position - transform.position).normalized;
+            direction.y = 0f;
+
+            StartCoroutine(damageOverlay.ShowDamage());
+            controller.Move(direction * KBDistance);
+
+            StartCoroutine(WaitToMove());
+            
+        }
+    }
+
+    private IEnumerator WaitToMove()
+    {
+        canMove = false;
+
+        yield return new WaitForSeconds(2f);
+
+        canMove = true;
     }
 
     private void _UpdateAlertState(bool hasLineOfSight)
