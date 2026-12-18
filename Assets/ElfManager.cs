@@ -34,10 +34,17 @@ public class ElfManager : MonoBehaviour
 
     public AlertStage alertStage;
 
+    [SerializeField] private LayerMask obstacleMask;
+    [SerializeField] private float obstacleCheckDistance = 2f;
+    [SerializeField] private float obstacleRadius = 0.5f;
+    [SerializeField] private float avoidanceStrength = 1.5f;
+
     public void Awake()
     {
         alertStage = AlertStage.Searching; //All Elves begin the game searching for player
         rb = GetComponent<Rigidbody>();
+        rb.freezeRotation = true;
+        rb.collisionDetectionMode = CollisionDetectionMode.Continuous;
     }
 
     public void FixedUpdate()
@@ -123,6 +130,7 @@ public class ElfManager : MonoBehaviour
             }
         }
     }
+
     private void _UpdateAlertState(bool hasLineOfSight)
     {
         switch (alertStage)

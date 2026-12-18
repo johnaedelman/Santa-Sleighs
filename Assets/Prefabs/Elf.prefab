@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 1878949007438779150}
   - component: {fileID: 3387159007527415645}
   - component: {fileID: 6993350611204365848}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Elf
   m_TagString: Elf
   m_Icon: {fileID: 0}
