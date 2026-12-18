@@ -1,5 +1,4 @@
 using System;
-using UnityEditor.Toolbars;
 using UnityEngine;
 
 //MAIN TODO'S:
@@ -30,7 +29,7 @@ public class ElfManager : MonoBehaviour
     public static bool playerFound;
     
 
-    [SerializeField] private GameObject player;
+    public GameObject player;
     public Vector3 PlayerPos;
 
     public AlertStage alertStage;
