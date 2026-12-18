@@ -8,6 +8,7 @@ public class Present : Interactable
     public override void Interact(PlayerInteractor player)
     {
         ObjectiveManager.Instance?.CollectPresent(this);
+        ItemCounter.PresentInstance.Add();
         gameObject.SetActive(false);   // disappear
     }
 }
