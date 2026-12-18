@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2305925935627828955}
   - component: {fileID: 477378880598906783}
   - component: {fileID: 1726339081623142089}
+  - component: {fileID: 20500001}
   m_Layer: 0
   m_Name: Tree
   m_TagString: Untagged
@@ -91,6 +92,25 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!205 &20500001
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6868726725911235523}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.077427864, y: 7.371292, z: -0.30755773}
+  m_Size: 14.742584
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 477378880598906783}
+  m_Enabled: 1
 --- !u!136 &1726339081623142089
 CapsuleCollider:
   m_ObjectHideFlags: 0
