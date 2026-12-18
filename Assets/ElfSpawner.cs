@@ -30,6 +30,7 @@ public class EnemyPath
 public class ElfSpawner : MonoBehaviour
 {
     [SerializeField] private GameObject elfPrefab;
+    [SerializeField] private DamageOverlay damageOverlay;
     [SerializeField] private float fovAngle;
     [SerializeField] private float fov;
     [SerializeField] private GameObject player;
@@ -47,7 +48,7 @@ public class ElfSpawner : MonoBehaviour
             elfManager.fovAngle = fovAngle;
             elfManager.fov = fov;
             elfManager.player = player;
-            
+            elfManager.damageOverlay = damageOverlay;
         }
     }
 
