@@ -15,10 +15,14 @@ public class TimePanel : MonoBehaviour
         if (hasShown){
             //Don't show
             gameObject.SetActive(false);
-            return;
         }
-        hasShown = true;
-        StartCoroutine(HideAfterDelay());
+        //Else show if player is found 
+        //Uncomment when running with elf manager
+        //if(ElfManager.playerFound == true)
+        //{
+            hasShown = true;
+            StartCoroutine(HideAfterDelay());
+        //}
     }
     public IEnumerator HideAfterDelay()
     {

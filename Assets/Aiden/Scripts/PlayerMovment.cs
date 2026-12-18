@@ -49,8 +49,8 @@ public class PlayerMovement : MonoBehaviour
         standCameraY = cameraTransform.localPosition.y;
     }
 
-    //void OnEnable()  { Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false; }
-    //void OnDisable() { Cursor.lockState = CursorLockMode.None;   Cursor.visible = true;  }
+    void OnEnable()  { Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false; }
+    void OnDisable() { Cursor.lockState = CursorLockMode.None;   Cursor.visible = true;  }
 
     void Update()
     {
