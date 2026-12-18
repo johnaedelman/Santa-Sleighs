@@ -759,7 +759,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1775968889258709331, guid: 57d67b5253982405bb2602450fab92c0, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 4
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1775968889258709331, guid: 57d67b5253982405bb2602450fab92c0, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -911,11 +911,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6251411194592185054, guid: 57d67b5253982405bb2602450fab92c0, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6251411194592185054, guid: 57d67b5253982405bb2602450fab92c0, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6852705012510624157, guid: 57d67b5253982405bb2602450fab92c0, type: 3}
       propertyPath: m_SizeDelta.x
@@ -927,15 +927,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7503373099736768909, guid: 57d67b5253982405bb2602450fab92c0, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7503373099736768909, guid: 57d67b5253982405bb2602450fab92c0, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7503373099736768909, guid: 57d67b5253982405bb2602450fab92c0, type: 3}
       propertyPath: m_AnchorMin.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8214665795670369631, guid: 57d67b5253982405bb2602450fab92c0, type: 3}
       propertyPath: m_text
@@ -1051,6 +1051,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8552055332498502985, guid: 57d67b5253982405bb2602450fab92c0, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8885495352982908865, guid: 57d67b5253982405bb2602450fab92c0, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9187568362781096993, guid: 57d67b5253982405bb2602450fab92c0, type: 3}
