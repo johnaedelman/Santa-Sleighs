@@ -1,9 +1,11 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(CharacterController))]
 public class PlayerMovement : MonoBehaviour
-{
+{   
+    public int lives = 3;
     [Header("Speeds")]
     public float walkSpeed = 3f;
     public float sprintSpeed = 5.5f;
@@ -117,5 +119,18 @@ public class PlayerMovement : MonoBehaviour
         verticalVelocity += gravity * Time.deltaTime;
 
         controller.Move((horizontalVelocity + Vector3.up * verticalVelocity) * Time.deltaTime);
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("Elf"))
+        {
+            --lives;
+            if (lives == 0)
+            {
+                SceneManager.LoadScene("MainMenu");
+                Destroy(gameObject);
+            }
+        }
     }
 }

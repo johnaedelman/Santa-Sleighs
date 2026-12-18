@@ -128,10 +128,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 47fbc8d3095416b4bbedb166b5a0c3e9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElfManager
+  damageOverlay: {fileID: 0}
   waypoints: []
   fov: 15
   fovAngle: 0
   jumpEmFov: 30
+  KBDistance: 5
+  canMove: 1
   player: {fileID: 0}
   PlayerPos: {x: 0, y: 0, z: 0}
   alertStage: 0
