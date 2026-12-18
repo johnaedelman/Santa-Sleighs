@@ -21,7 +21,7 @@ public class MainMenu : MonoBehaviour
         }
         //Sample scene is the name of the scene for game
         //Potentially have to change based on what others ended up naming it
-        StartCoroutine(FadeAndLoad("Santa-Sleighs"));
+        StartCoroutine(FadeAndLoad("AminaUIScene"));
     }
 
     public IEnumerator FadeAndLoad(string sceneName)
