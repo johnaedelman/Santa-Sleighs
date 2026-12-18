@@ -7,11 +7,12 @@ public class ItemCounter: MonoBehaviour
     public int totalPresents = 5;
 
     //So other scripts can call and add presents
+    //Call ItemCounter.PresentInstance.Add(); to add presents
     public static ItemCounter PresentInstance {get; private set;}
 
     public int count;
 
-    private void Add()
+    public void Add()
     {
         count++;
     }
