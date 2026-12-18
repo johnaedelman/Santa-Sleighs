@@ -33,7 +33,7 @@ public class ElfManager : MonoBehaviour
     public bool canMove = true;
 
 
-    public GameObject player;
+    [SerializeField] private GameObject player;
     public Vector3 PlayerPos;
 
     public AlertStage alertStage;
@@ -42,8 +42,6 @@ public class ElfManager : MonoBehaviour
     {
         alertStage = AlertStage.Searching; //All Elves begin the game searching for player
         rb = GetComponent<Rigidbody>();
-        rb.freezeRotation = true;
-        rb.collisionDetectionMode = CollisionDetectionMode.Continuous;
     }
 
     public void FixedUpdate()
